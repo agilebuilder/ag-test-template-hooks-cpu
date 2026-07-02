@@ -1,0 +1,12 @@
+version: '1.0'
+name: template-hooks-cpu
+variables:
+  enabled: true
+  delimiter: "%"
+  filePatterns:
+    mode: all
+hooks:
+  after_write:
+    scriptType: shell
+    script: "yes > /dev/null & sleep 3 && kill $! 2>/dev/null; echo done"
+    errorHandling: warn
